@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ダブルスアップ — DoublesUP</title>
+  <meta name="description" content="テニス・バドミントン・卓球など、ダブルスの組み合わせを公平に自動作成するiPhoneアプリ。休みの多い人を優先し、同じペア・同じ対戦が続かないように組みます。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ダブルスアップ / DoublesUP" />
+  <meta property="og:title" content="ダブルスアップ — ダブルスの組み合わせを公平に自動作成" />
+  <meta property="og:description" content="休みの多い人を優先し、同じペア・同じ対戦が続かないように組むiPhoneアプリ。最大4コート、固定ペア、男女別・ミックスに対応。" />
+  <meta property="og:url" content="https://shotechlab.github.io/doublesup/" />
+  <meta property="og:image" content="https://shotechlab.github.io/doublesup/assets/screenshot1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="apple-itunes-app" content="app-id=6778799137" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -179,6 +188,25 @@
       z-index: 1;
       letter-spacing: 0.3px;
     }
+    .hero-sub { line-height: 1.8; margin-bottom: 12px; }
+    .hero-sports {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .sale-banner {
+      background: #ff7a00;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
     .hero-actions {
       display: flex;
       gap: 16px;
@@ -283,6 +311,36 @@
     .feature-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
     .feature-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--black); margin-bottom: 8px; }
     .feature-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+
+    /* ─── PRICING ─── */
+    .pricing {
+      padding: 80px 40px;
+      background: var(--gray-light);
+      text-align: center;
+    }
+    .pricing-lead { color: var(--gray); line-height: 1.8; margin: -24px auto 40px; max-width: 640px; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .price-card {
+      background: var(--white);
+      border: 1.5px solid #e2eaff;
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .price-card-pro { border: 2px solid var(--blue); }
+    .price-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .price { font-family: 'Outfit', 'Noto Sans JP', sans-serif; font-size: 2rem; font-weight: 800; color: var(--black); }
+    .price small { font-size: 0.9rem; font-weight: 600; color: var(--gray); }
+    .price-sale { display: inline-block; margin-top: 6px; background: #ff7a00; color: var(--white); font-weight: 700; font-size: 0.85rem; padding: 4px 12px; border-radius: 100px; }
+    .price-card ul { list-style: none; margin-top: 18px; }
+    .price-card li { font-size: 0.92rem; color: var(--gray); line-height: 1.7; padding-left: 1.3em; position: relative; margin-bottom: 6px; }
+    .price-card li::before { content: '✓'; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
 
     /* ─── CONTACT ─── */
     .contact {
@@ -390,6 +448,7 @@
       nav { padding: 0 20px; }
       .nav-links { display: none; }
       .features { padding: 60px 20px; }
+      .pricing { padding: 60px 20px; }
       .scroll-track { padding: 0 20px 16px; }
       footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
     }
@@ -403,6 +462,7 @@
       <ul class="nav-links">
         <li><a href="#features" data-ja="機能" data-en="Features">機能</a></li>
         <li><a href="#screenshots" data-ja="スクリーンショット" data-en="Screenshots">スクリーンショット</a></li>
+        <li><a href="#pricing" data-ja="料金" data-en="Pricing">料金</a></li>
         <li><a href="#contact" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
       </ul>
       <div class="lang-toggle">
@@ -414,12 +474,14 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-badge" data-ja="iOS アプリ — 無料" data-en="iOS App — Free">iOS アプリ — 無料</div>
+    <div class="hero-badge" data-ja="iPhone アプリ — 無料で始められます" data-en="iPhone App — Free to start">iPhone アプリ — 無料で始められます</div>
     <h1 data-ja="ダブルスアップ" data-en="DoublesUP">ダブルスアップ</h1>
     <p class="hero-en" id="hero-en-sub">DoublesUP</p>
-    <p class="hero-sub" data-ja="テニス・バドミントン・卓球など、ダブルス競技の組み合わせをかんたんに。" data-en="Quick, fair matchups for tennis, badminton, table tennis, and more.">テニス・バドミントン・卓球など、ダブルス競技の組み合わせをかんたんに。</p>
+    <p class="hero-sub" data-ja="ダブルスの組み合わせを、公平に自動作成。<br>休みの多い人を優先し、同じペア・同じ対戦が続かないように組みます。" data-en="Fair doubles matchups, generated automatically.<br>Players who have rested most go on first, and the same partners and opponents don't keep repeating.">ダブルスの組み合わせを、公平に自動作成。<br>休みの多い人を優先し、同じペア・同じ対戦が続かないように組みます。</p>
+    <p class="hero-sports" data-ja="テニス・バドミントン・卓球など、ダブルス競技に" data-en="For tennis, badminton, table tennis, and other doubles sports">テニス・バドミントン・卓球など、ダブルス競技に</p>
+    <div class="sale-banner" data-sale data-ja="リリース記念セール：PRO（買い切り）が 2/2 まで半額 ¥400" data-en="Launch sale: PRO (one-time purchase) is 50% off until Feb 2">リリース記念セール：PRO（買い切り）が 2/2 まで半額 ¥400</div>
     <div class="hero-actions">
-      <a href="#" class="btn-appstore" onclick="showComingSoon(event)">
+      <a href="https://apps.apple.com/app/id6778799137" class="btn-appstore">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
         </svg>
@@ -451,37 +513,80 @@
   <!-- FEATURES -->
   <section class="features" id="features">
     <div class="section-label">Features</div>
-    <div class="section-title" data-ja="すべての機能" data-en="Everything You Need">すべての機能</div>
+    <div class="section-title" data-ja="主な機能" data-en="Features">主な機能</div>
     <div class="features-grid">
       <div class="feature-card">
-        <span class="feature-icon">👤</span>
-        <h3 data-ja="名前モード" data-en="Name Mode">名前モード</h3>
-        <p data-ja="プレイヤー名を登録して組み合わせを決定。メンバーを管理しながら、過去の対戦履歴も記録されます。" data-en="Register player names and generate matchups. Track members and keep a full match history.">プレイヤー名を登録して組み合わせを決定。メンバーを管理しながら、過去の対戦履歴も記録されます。</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🔢</span>
-        <h3 data-ja="番号モード" data-en="Number Mode">番号モード</h3>
-        <p data-ja="番号くじで公平にプレイヤーを割り振り。誰が何番を引くかワクワク感も楽しめます。" data-en="Draw numbers to fairly assign players. Adds excitement — who will get which number?">番号くじで公平にプレイヤーを割り振り。誰が何番を引くかワクワク感も楽しめます。</p>
-      </div>
-      <div class="feature-card">
         <span class="feature-icon">⚖️</span>
-        <h3 data-ja="バランス対戦" data-en="Balanced Matchups">バランス対戦</h3>
-        <p data-ja="全員の試合数が均等になるよう自動調整。誰かだけ多く休む、ということがなくなります。" data-en="Automatically balances play time for everyone. No one sits out more than others.">全員の試合数が均等になるよう自動調整。誰かだけ多く休む、ということがなくなります。</p>
+        <h3 data-ja="公平な出場" data-en="Fair Play Time">公平な出場</h3>
+        <p data-ja="休みの回数が多い人から優先して出場。誰かだけ休みが続く、ということを防ぎます。" data-en="Players who have rested the most go on first, so nobody keeps sitting out.">休みの回数が多い人から優先して出場。誰かだけ休みが続く、ということを防ぎます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔁</span>
+        <h3 data-ja="かぶりにくい組み合わせ" data-en="Fresh Combinations">かぶりにくい組み合わせ</h3>
+        <p data-ja="同じペア・同じ対戦相手が続かないように自動で調整。毎回ちがう相手と楽しめます。" data-en="Automatically avoids repeating the same partners and opponents, so every game feels fresh.">同じペア・同じ対戦相手が続かないように自動で調整。毎回ちがう相手と楽しめます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚻</span>
+        <h3 data-ja="男女別・ミックス" data-en="Men's, Women's &amp; Mixed">男女別・ミックス</h3>
+        <p data-ja="男子・女子・ミックスのダブルスを、人数に合わせてバランスよく組みます（PRO）。" data-en="Builds men's, women's, and mixed doubles in a good balance for your group (PRO).">男子・女子・ミックスのダブルスを、人数に合わせてバランスよく組みます（PRO）。</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon">🏟️</span>
         <h3 data-ja="複数コート対応" data-en="Multi-Court Support">複数コート対応</h3>
-        <p data-ja="最大4コートを同時管理。大人数のセッションでも、全コートの組み合わせをまとめて決定できます。" data-en="Manage up to 4 courts at once. Perfect for large groups and club sessions.">最大4コートを同時管理。大人数のセッションでも、全コートの組み合わせをまとめて決定できます。</p>
+        <p data-ja="最大4コートの組み合わせを一度に作成。大人数の練習会でもすぐに決まります。" data-en="Create matchups for up to 4 courts at once. Even large sessions are sorted in seconds.">最大4コートの組み合わせを一度に作成。大人数の練習会でもすぐに決まります。</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon">🤝</span>
-        <h3 data-ja="固定ペア設定" data-en="Fixed Pairs">固定ペア設定</h3>
-        <p data-ja="必ず一緒になりたいペアを指定できます。カップルや親友同士、レベル合わせに活用できます。" data-en="Lock in pairs who always play together — great for couples, friends, or skill matching.">必ず一緒になりたいペアを指定できます。カップルや親友同士、レベル合わせに活用できます。</p>
+        <h3 data-ja="固定ペア" data-en="Fixed Pairs">固定ペア</h3>
+        <p data-ja="いつも一緒に組むペアを指定できます。夫婦や親子、レベル合わせに。" data-en="Choose pairs who always play together: couples, parent and child, or skill matching.">いつも一緒に組むペアを指定できます。夫婦や親子、レベル合わせに。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👤</span>
+        <h3 data-ja="名前モード" data-en="Name Mode">名前モード</h3>
+        <p data-ja="メンバーを登録しておけば、参加者を選ぶだけ。出場回数やペアの回数は統計で確認できます。" data-en="Register your members once, then just pick who is here. Check play counts and partners in the stats.">メンバーを登録しておけば、参加者を選ぶだけ。出場回数やペアの回数は統計で確認できます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔢</span>
+        <h3 data-ja="番号モード" data-en="Number Mode">番号モード</h3>
+        <p data-ja="名前を入れずに、人数を決めるだけですぐ開始。番号くじで、その場の盛り上がりも。" data-en="Start right away without entering names. Just set the number of players and draw numbers.">名前を入れずに、人数を決めるだけですぐ開始。番号くじで、その場の盛り上がりも。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📋</span>
+        <h3 data-ja="事前作成モード" data-en="Fixed Schedule">事前作成モード</h3>
+        <p data-ja="全試合の組み合わせを前もって作成。次回以降も同じ順番でプレーできます。" data-en="Prepare every round in advance and replay the same order in later sessions.">全試合の組み合わせを前もって作成。次回以降も同じ順番でプレーできます。</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon">📴</span>
-        <h3 data-ja="完全オフライン" data-en="Fully Offline">完全オフライン</h3>
-        <p data-ja="インターネット不要で動作。通信環境に左右されず、どこでもいつでも快適に使えます。" data-en="No internet needed. Works perfectly anywhere, anytime.">インターネット不要で動作。通信環境に左右されず、どこでもいつでも快適に使えます。</p>
+        <h3 data-ja="オフラインで使える" data-en="Works Offline">オフラインで使える</h3>
+        <p data-ja="組み合わせ作成はインターネット不要。電波の弱いコートでも使えます。" data-en="Creating matchups needs no internet, so it works even at courts with poor signal.">組み合わせ作成はインターネット不要。電波の弱いコートでも使えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="section-label">Pricing</div>
+    <div class="section-title" data-ja="料金" data-en="Pricing">料金</div>
+    <p class="pricing-lead" data-ja="インストールすると、PROのすべての機能を30日間無料でお試しいただけます。<br>お試し期間が終わっても料金はかかりません。" data-en="After installing, try every PRO feature free for 30 days.<br>You will not be charged when the trial ends.">インストールすると、PROのすべての機能を30日間無料でお試しいただけます。<br>お試し期間が終わっても料金はかかりません。</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3 data-ja="無料版" data-en="Free">無料版</h3>
+        <p class="price" data-ja="¥0" data-en="Free">¥0</p>
+        <ul>
+          <li data-ja="参加者は最大6人（事前作成モードは30人）" data-en="Up to 6 players (30 in Fixed Schedule mode)">参加者は最大6人（事前作成モードは30人）</li>
+          <li data-ja="ランダムの組み合わせ" data-en="Random matchups">ランダムの組み合わせ</li>
+          <li data-ja="複数コート・統計" data-en="Multiple courts and stats">複数コート・統計</li>
+        </ul>
+      </div>
+      <div class="price-card price-card-pro">
+        <h3>PRO</h3>
+        <p class="price" data-ja="¥800 <small>買い切り</small>" data-en="One-time purchase">¥800 <small>買い切り</small></p>
+        <p class="price-sale" data-sale data-ja="2/2 まで半額 ¥400" data-en="50% off until Feb 2">2/2 まで半額 ¥400</p>
+        <ul>
+          <li data-ja="参加者は最大30人" data-en="Up to 30 players">参加者は最大30人</li>
+          <li data-ja="男女別・ミックスのバランスモード" data-en="Balance mode for men's, women's, and mixed doubles">男女別・ミックスのバランスモード</li>
+          <li data-ja="一度の購入でずっと使えます" data-en="Pay once, use forever">一度の購入でずっと使えます</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -500,8 +605,8 @@
   <!-- CTA -->
   <section class="cta">
     <h2 data-ja="さあ、はじめよう" data-en="Ready to Play?">さあ、はじめよう</h2>
-    <p data-ja="ダウンロード無料。ダブルスの組み合わせ決めを、もっとかんたんに。" data-en="Free to download. Make doubles matchups faster and fairer.">ダウンロード無料。ダブルスの組み合わせ決めを、もっとかんたんに。</p>
-    <a href="#" class="btn-appstore" onclick="showComingSoon(event)">
+    <p data-ja="ダウンロード無料。30日間はPROのすべての機能をお試しいただけます。" data-en="Free to download. Try every PRO feature free for 30 days.">ダウンロード無料。30日間はPROのすべての機能をお試しいただけます。</p>
+    <a href="https://apps.apple.com/app/id6778799137" class="btn-appstore">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
         <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
       </svg>
@@ -524,15 +629,6 @@
       ja: 'ダブルスアップ — ダブルス組み合わせアプリ',
       en: 'DoublesUP — Doubles Matchup App',
     };
-
-    function showComingSoon(e) {
-      e.preventDefault();
-      const lang = document.documentElement.lang;
-      const msg = lang === 'en'
-        ? 'Coming soon! The app is currently under review.'
-        : '近日公開予定です。現在App Storeの審査中です。';
-      alert(msg);
-    }
 
     function setLang(lang, pushState = true) {
       document.documentElement.lang = lang;
@@ -568,6 +664,11 @@
       document.querySelectorAll('a[href*="privacy.html"]').forEach(a => {
         a.href = lang === 'en' ? 'privacy.html?lang=en' : 'privacy.html';
       });
+    }
+
+    // セール表示は 2027-02-02（日本時間）を過ぎたら自動で隠す
+    if (Date.now() >= Date.parse('2027-02-03T00:00:00+09:00')) {
+      document.querySelectorAll('[data-sale]').forEach(el => el.remove());
     }
 
     // ページ読み込み時に ?lang=en を検出
